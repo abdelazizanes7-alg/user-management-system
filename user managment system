@@ -1,0 +1,38 @@
+print("welcome to user management")
+choice=int(input("""choose an action
+1_add new user
+2_ display all users
+3_exit\n"""))
+total=[]
+class User:
+        def __init__(self,first_name,last_name,email,password):
+            self.first_name=first_name
+            self.last_name=last_name
+            self.email=email
+            self.password=password
+        def display_inf(self):
+            print(f"first name: {self.first_name}")
+            print(f"last_name: {self.last_name}")
+            print(f"email: {self.email}")
+            print(f"password: {self.password}")
+        def output():
+            first_name=input("please enter your first name:\n").capitalize()
+            last_name=input("please enter your last name:\n").capitalize()
+            email=input("please enter your email:\n")
+            password=input("please enter a password:\n")
+            return User(first_name,last_name,email,password)
+while choice !=3:
+    if choice==1:
+        person=User.output()
+        total.append(person)
+    elif choice ==2:
+        for x in total:
+            x.display_inf()
+            print("\n")
+    else:
+        print("choose between 1,2 and 3")
+    choice=int(input("""choose an action
+    1_add new user
+    2_ display all users
+    3_exit\n"""))
+print("good bye")
